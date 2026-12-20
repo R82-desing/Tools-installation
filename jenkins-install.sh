@@ -1,11 +1,14 @@
+#!/bin/bash
+set -e
+
 # Update package index and install Java 17
 sudo apt-get update -y
 sudo apt-get install -y fontconfig openjdk-17-jre
 
-# Add Jenkins repository key and repo
+# Add the 2026 Jenkins repository key and repo
 sudo mkdir -p /etc/apt/keyrings
 sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 
 echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" | \
   sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
